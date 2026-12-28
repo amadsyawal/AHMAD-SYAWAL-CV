@@ -1,0 +1,506 @@
+/* ===== Warna, font, dan dasar ===== */
+:root {
+  --navy: #060b1c;
+  --card: #121d3b;
+  --blue: #4d8dff;
+  --pale: #eff3fc;
+  --ink: #0e1734;
+  --serif: "Playfair Display", Georgia, serif;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+body {
+  font:
+    400 16px/1.7 Montserrat,
+    Arial,
+    sans-serif;
+  background: var(--navy);
+}
+h1,
+h2,
+h3,
+.lead,
+.name,
+.motto,
+blockquote,
+.brand {
+  font-family: var(--serif);
+  line-height: 1.25;
+}
+a {
+  color: inherit;
+}
+/* ===== Navigasi ===== */
+
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5%;
+  background: #060b1cee;
+  color: #fff;
+}
+.brand {
+  font-size: 20px;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+}
+nav a {
+  text-decoration: none;
+}
+nav a:hover,
+nav a.on {
+  color: var(--blue);
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 14px;
+}
+#menu {
+  display: none;
+}
+/* ===== Bagian halaman ===== */
+
+section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 6%;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: auto;
+}
+.dark {
+  background: var(--navy);
+  color: #fff;
+}
+.light {
+  background: #fff;
+  color: var(--ink);
+}
+.tint {
+  background: #f5f8fe;
+}
+section:not(.hero)::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: -150px;
+  right: -100px;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 70px #4d8dff14;
+  pointer-events: none;
+}
+/* ===== Judul dan teks ===== */
+
+.label {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.label::before {
+  content: "● ";
+}
+h2 {
+  font-size: clamp(32px, 5vw, 58px);
+  margin: 8px 0 36px;
+}
+h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+hr {
+  width: 220px;
+  max-width: 60%;
+  border: 0;
+  border-top: 3px solid var(--blue);
+  margin: 24px 0;
+}
+/* ===== Beranda ===== */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero .wrap {
+  width: 100%;
+}
+.hero h1 {
+  font-size: clamp(40px, 6.5vw, 90px);
+  margin: 36px 0 0;
+}
+.hero h1 span {
+  display: block;
+  color: var(--blue);
+}
+.hero svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 48%;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+}
+.hero svg .big {
+  fill: #4d8dff1f;
+  stroke: none;
+}
+.name {
+  font-size: 28px;
+  font-style: italic;
+}
+/* ===== Tata letak dan kartu ===== */
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.lead {
+  font-size: clamp(22px, 2.6vw, 34px);
+}
+.card {
+  background: var(--pale);
+  border-radius: 18px;
+  padding: 24px;
+}
+.dark .card {
+  background: var(--card);
+}
+.tint .card {
+  background: #fff;
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  padding: 16px 0;
+  border-bottom: 1px solid #4d8dff55;
+}
+dl > div:last-child {
+  border: 0;
+}
+dt {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+/* ===== Riwayat pendidikan ===== */
+
+.timeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.timeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.timeline em {
+  color: var(--blue);
+  font-style: normal;
+  font-weight: 700;
+}
+.timeline i {
+  height: 2px;
+  background: var(--blue);
+  margin: 14px -28px 14px 0;
+  position: relative;
+}
+.timeline i::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.timeline .card {
+  flex: 1;
+}
+.timeline h3 {
+  font:
+    700 16px/1.5 Montserrat,
+    sans-serif;
+}
+/* ===== Tabel prestasi ===== */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+th {
+  text-align: left;
+  color: var(--blue);
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 0 16px;
+}
+td {
+  background: var(--pale);
+  padding: 12px 16px;
+}
+td:first-child {
+  border-radius: 14px 0 0 14px;
+  font-weight: 700;
+}
+td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+/* ===== Galeri dan foto ===== */
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+.certs {
+  grid-template-columns: repeat(4, 1fr);
+}
+.docs {
+  grid-template-columns: repeat(5, 1fr);
+}
+.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.foto {
+  border: 1px solid var(--blue);
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #4d8dff14;
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.foto span {
+  font-size: 28px;
+  color: var(--blue);
+  padding: 8px;
+}
+.foto small {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.foto:has(img) {
+  align-self: auto;
+  place-items: stretch;
+}
+.certs .foto img {
+  object-fit: contain;
+}
+.docs .foto {
+  aspect-ratio: 3/4;
+}
+.stack,
+.tall {
+  aspect-ratio: 3/4;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+}
+.stack {
+  box-shadow: 18px 18px 0 var(--card);
+}
+/* ===== Organisasi, keterampilan, dan hobi ===== */
+
+.list {
+  display: grid;
+  gap: 16px;
+}
+.list b,
+.three b {
+  color: var(--blue);
+  font-size: 13px;
+}
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+.wide,
+.span {
+  grid-column: 1/-1;
+}
+.three .foto {
+  margin-bottom: 14px;
+}
+.bul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.bul li {
+  background: var(--pale);
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+.bul b::before {
+  content: "● ";
+  color: var(--blue);
+}
+.bul small {
+  display: block;
+  color: #667;
+}
+.tech {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 28px;
+}
+.dot {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 14px solid var(--card);
+  box-shadow: 0 0 0 1px var(--blue);
+  margin-bottom: 18px;
+}
+.top {
+  border-top: 6px solid var(--blue);
+  border-radius: 0;
+}
+article ul {
+  padding-left: 20px;
+}
+/* ===== Motivasi, penutup, dan popup ===== */
+
+blockquote {
+  font-size: clamp(30px, 5vw, 64px);
+  font-style: italic;
+  padding: 60px 0;
+}
+.motto {
+  color: var(--blue);
+  font-size: 30px;
+  font-style: italic;
+  margin-top: 30px;
+}
+footer {
+  color: #aab;
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid var(--blue);
+}
+dialog {
+  margin: auto;
+  border: 0;
+  background: var(--navy);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: right;
+}
+dialog::backdrop {
+  background: #000c;
+}
+dialog img {
+  display: block;
+  max-width: 90vw;
+  max-height: 80vh;
+  margin-top: 8px;
+}
+/* ===== Tampilan HP dan tablet ===== */
+
+@media (max-width: 900px) {
+  #menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    flex-direction: column;
+    padding: 16px 5%;
+  }
+  nav.open {
+    display: flex;
+  }
+  .two,
+  .three,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+  .certs,
+  .docs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .timeline i {
+    margin-right: 0;
+  }
+  .hero svg {
+    width: 100%;
+    opacity: 0.3;
+  }
+  dl > div {
+    grid-template-columns: 1fr;
+  }
+  th {
+    padding: 0 8px;
+  }
+  td {
+    padding: 10px 8px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+/* ===== Aksesibilitas ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
